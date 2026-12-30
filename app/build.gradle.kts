@@ -2,9 +2,7 @@ import com.android.build.api.dsl.ApplicationExtension
 
 plugins {
     id("com.android.application")
-    id("kotlin-android")
     id("androidx.navigation.safeargs.kotlin")
-    id("kotlin-kapt")
     id("kotlin-parcelize")
 }
 
@@ -41,6 +39,8 @@ dependencies {
     implementation(fileTree(mapOf("include" to listOf("*.jar"), "dir" to "libs")))
     implementation(project(path = ":lollylib"))
     testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.espresso.core)
     implementation(libs.core.ktx)
     implementation(libs.appcompat)
     implementation(libs.material)

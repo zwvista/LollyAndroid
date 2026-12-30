@@ -4,6 +4,7 @@
     <domain includeSubdomains="true">french-linguistics.co.uk</domain>
     <domain includeSubdomains="true">zwvista.com</domain>
     <trust-anchors>
+        <certificates src="system" />
         <certificates src="@raw/zwvista" />
     </trust-anchors>
 </domain-config>

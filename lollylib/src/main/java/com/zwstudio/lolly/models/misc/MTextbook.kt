@@ -24,7 +24,7 @@ data class MTextbook(
     @SerializedName("PARTS")
     var parts: String = "",
     @SerializedName("ONLINE")
-    var online: Int = 0,
+    var online: Boolean = false,
 ) : Serializable {
     var lstUnits = listOf<MSelectItem>()
     fun unitstr(unit: Int) = lstUnits.first { it.value == unit }.label
