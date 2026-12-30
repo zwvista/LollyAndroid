@@ -6,7 +6,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.zwstudio.lolly.common.applyIO
 import com.zwstudio.lolly.common.tts
-import com.zwstudio.lolly.models.blogs.MUnitBlogPost
 import com.zwstudio.lolly.models.misc.MAutoCorrect
 import com.zwstudio.lolly.models.misc.MDictionary
 import com.zwstudio.lolly.models.misc.MLanguage
@@ -268,7 +267,7 @@ class SettingsViewModel : ViewModel(), KoinComponent {
                 lstDictsTranslation = lst3
                 selectedTextbookIndex = lst4.indexOfFirst { it.id == ustextbook }
                 lstTextbookFilters = listOf(MSelectItem(0, "All Textbooks")) + lst4.map { MSelectItem(it.id, it.textbookname) }
-                lstOnlineTextbookFilters = listOf(MSelectItem(0, "All Textbooks")) + lst4.filter { it.online == 1 }.map { MSelectItem(it.id, it.textbookname) }
+                lstOnlineTextbookFilters = listOf(MSelectItem(0, "All Textbooks")) + lst4.filter { it.online }.map { MSelectItem(it.id, it.textbookname) }
                 lstTextbooks = lst4
                 lstAutoCorrect = lst5
                 selectedVoiceIndex = lst6.indexOfFirst { it.id == usvoice }

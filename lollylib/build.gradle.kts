@@ -2,9 +2,8 @@ import com.android.build.api.dsl.LibraryExtension
 
 plugins {
     id("com.android.library")
-    id("org.jetbrains.kotlin.android")
+    id("kotlin-parcelize")
 }
-apply(plugin = "kotlin-parcelize")
 
 configure<LibraryExtension> {
     namespace = "com.zwstudio.lolly.lollylib"
@@ -45,6 +44,7 @@ dependencies {
     implementation(libs.converter.scalars)
     implementation(libs.logging.interceptor)
     implementation(libs.koin.android)
+    implementation(kotlin("parcelize-runtime"))
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)

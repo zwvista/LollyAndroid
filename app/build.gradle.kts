@@ -2,9 +2,7 @@ import com.android.build.api.dsl.ApplicationExtension
 
 plugins {
     id("com.android.application")
-    id("kotlin-android")
     id("androidx.navigation.safeargs.kotlin")
-    id("kotlin-kapt")
     id("kotlin-parcelize")
 }
 
@@ -41,6 +39,8 @@ dependencies {
     implementation(fileTree(mapOf("include" to listOf("*.jar"), "dir" to "libs")))
     implementation(project(path = ":lollylib"))
     testImplementation(libs.junit)
+    androidTestImplementation(libs.ext.junit)
+    androidTestImplementation(libs.espresso.core)
     implementation(libs.core.ktx)
     implementation(libs.appcompat)
     implementation(libs.material)
@@ -63,6 +63,7 @@ dependencies {
     implementation(libs.navigation.ui.ktx)
     implementation(libs.fragment.ktx)
     implementation(libs.koin.android)
+    implementation(kotlin("parcelize-runtime"))
     // debugImplementation(because LeakCanary should only run in debug builds.)
     debugImplementation(libs.leakcanary.android)
 }
