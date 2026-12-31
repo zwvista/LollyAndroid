@@ -11,22 +11,22 @@ import retrofit2.http.Query
 
 // https://stackoverflow.com/questions/46892100/how-to-use-rxjava2-with-retrofit-in-android
 interface RestUserSetting {
-    @GET("USERSETTINGS")
+    @GET("usersettings")
     fun getDataByUser(@Query("filter") filter: String): Single<MUserSettings>
 
     @FormUrlEncoded
-    @PUT("USERSETTINGS/{id}")
-    fun updateValue1(@Path("id") id: Int, @Field("VALUE1") v: String): Single<Int>
+    @PUT("usersettings/{id}")
+    fun updateValue1(@Path("id") id: Int, @Field("value1") v: String): Single<Int>
 
     @FormUrlEncoded
-    @PUT("USERSETTINGS/{id}")
-    fun updateValue2(@Path("id") id: Int, @Field("VALUE2") v: String): Single<Int>
+    @PUT("usersettings/{id}")
+    fun updateValue2(@Path("id") id: Int, @Field("value2") v: String): Single<Int>
 
     @FormUrlEncoded
-    @PUT("USERSETTINGS/{id}")
-    fun updateValue3(@Path("id") id: Int, @Field("VALUE3") v: String): Single<Int>
+    @PUT("usersettings/{id}")
+    fun updateValue3(@Path("id") id: Int, @Field("value3") v: String): Single<Int>
 
     @FormUrlEncoded
-    @PUT("USERSETTINGS/{id}")
-    fun updateValue4(@Path("id") id: Int, @Field("VALUE4") v: String): Single<Int>
+    @PUT("usersettings/{id}")
+    fun updateValue4(@Path("id") id: Int, @Field("value4") v: String): Single<Int>
 }

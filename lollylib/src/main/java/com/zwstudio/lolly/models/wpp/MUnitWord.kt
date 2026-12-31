@@ -10,38 +10,24 @@ import java.io.Serializable
 import kotlin.math.floor
 
 data class MUnitWords(
-    @SerializedName("records")
-    var lst: List<MUnitWord> = emptyList()
+    var records: List<MUnitWord> = emptyList()
 )
 
 @Parcelize
 data class MUnitWord(
     @Expose(serialize = false, deserialize = true)
-    @SerializedName("ID")
     var id: Int = 0,
-    @SerializedName("LANGID")
     var langid: Int = 0,
-    @SerializedName("TEXTBOOKID")
     var textbookid: Int = 0,
-    @SerializedName("TEXTBOOKNAME")
     var textbookname: String = "",
-    @SerializedName("UNIT")
     var unit: Int = 0,
-    @SerializedName("PART")
     var part: Int = 0,
-    @SerializedName("SEQNUM")
     var seqnum: Int = 0,
-    @SerializedName("WORD")
     var word: String = "",
-    @SerializedName("NOTE")
     var note: String = "",
-    @SerializedName("WORDID")
     var wordid: Int = 0,
-    @SerializedName("FAMIID")
     var famiid: Int = 0,
-    @SerializedName("CORRECT")
     var correct: Int = 0,
-    @SerializedName("TOTAL")
     var total: Int = 0,
 ) : Serializable, Parcelable {
     @IgnoredOnParcel

@@ -9,6 +9,6 @@ class VoiceService {
     private val api = retrofitJson.create(RestVoice::class.java)
 
     fun getDataByLang(langid: Int): Single<List<MVoice>> =
-        api.getDataByLang("LANGID,eq,$langid", "VOICETYPEID,eq,4")
-            .map { it.lst }
+        api.getDataByLang("langid,eq,$langid", "voicetypeid,eq,4")
+            .map { it.records }
 }

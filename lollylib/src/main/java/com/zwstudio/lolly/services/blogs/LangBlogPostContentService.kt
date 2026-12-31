@@ -12,8 +12,8 @@ class LangBlogPostContentService {
     private val api = retrofitJson.create(RestLangBlogPostContent::class.java)
 
     fun getDataById(id: Int): Single<Optional<MLangBlogPostContent>> =
-        api.getDataById("ID,eq,$id").map {
-            Optional.ofNullable(it.lst.firstOrNull())
+        api.getDataById("id,eq,$id").map {
+            Optional.ofNullable(it.records.firstOrNull())
         }
 
     fun update(item: MLangBlogPostContent): Completable =

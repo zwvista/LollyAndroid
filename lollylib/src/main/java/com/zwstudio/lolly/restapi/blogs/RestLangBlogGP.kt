@@ -9,12 +9,12 @@ import retrofit2.http.PUT
 import retrofit2.http.Path
 
 interface RestLangBlogGP {
-    @POST("LANGBLOGGP")
+    @POST("langbloggp")
     fun create(@Body item: MLangBlogGP): Single<Int>
 
-    @PUT("LANGBLOGGP/{id}")
+    @PUT("langbloggp/{id}")
     fun update(@Path("id") id: Int, @Body item: MLangBlogGP): Single<Int>
 
-    @DELETE("LANGBLOGGP/{id}")
+    @DELETE("langbloggp/{id}")
     fun delete(@Path("id") id: Int): Single<Int>
 }

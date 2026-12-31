@@ -5,39 +5,32 @@ import com.google.gson.annotations.SerializedName
 import java.io.Serializable
 
 data class MUSMappings(
-    @SerializedName("records")
-    var lst: List<MUSMapping> = emptyList()
+    var records: List<MUSMapping> = emptyList()
 )
 
 data class MUSMapping(
     @Expose(serialize = false, deserialize = true)
-    @SerializedName("ID")
     var id: Int = 0,
-    @SerializedName("NAME")
     var name: String = "",
-    @SerializedName("KIND")
     var kind: Int = 0,
-    @SerializedName("ENTITYID")
     var entityid: Int = 0,
-    @SerializedName("VALUEID")
     var valueid: Int = 0,
-    @SerializedName("LEVEL")
     var level: Int = 0,
 ) : Serializable {
     companion object Companion {
 
-        const val NAME_USLANG = "USLANG"
+        const val name_uslang = "uslang"
 
-        const val NAME_USTEXTBOOK = "USTEXTBOOK"
-        const val NAME_USDICTREFERENCE = "USDICTREFERENCE"
-        const val NAME_USDICTNOTE = "USDICTNOTE"
-        const val NAME_USDICTTRANSLATION = "USDICTTRANSLATION"
-        const val NAME_USVOICE = "USANDROIDVOICE"
+        const val name_ustextbook = "ustextbook"
+        const val name_usdictreference = "usdictreference"
+        const val name_usdictnote = "usdictnote"
+        const val name_usdicttranslation = "usdicttranslation"
+        const val NAME_USVOICE = "usandroidvoice"
 
-        const val NAME_USUNITFROM = "USUNITFROM"
-        const val NAME_USPARTFROM = "USPARTFROM"
-        const val NAME_USUNITTO = "USUNITTO"
-        const val NAME_USPARTTO = "USPARTTO"
+        const val name_usunitfrom = "usunitfrom"
+        const val name_uspartfrom = "uspartfrom"
+        const val name_usunitto = "usunitto"
+        const val name_uspartto = "uspartto"
     }
 }
 

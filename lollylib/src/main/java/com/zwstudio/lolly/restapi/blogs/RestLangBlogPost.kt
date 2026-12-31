@@ -13,18 +13,18 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface RestLangBlogPost {
-    @GET("LANGBLOGPOSTS")
+    @GET("langblogposts")
     fun getDataByLang(@Query("filter") filter: String): Single<MLangBlogPosts>
 
-    @GET("VLANGBLOGGP?order=TITLE")
+    @GET("vlangbloggp?order=title")
     fun getDataByLangGroup(@Query("filter") vararg filters: String): Single<MLangBlogGPs>
 
-    @PUT("LANGBLOGPOSTS/{id}")
+    @PUT("langblogposts/{id}")
     fun update(@Path("id") id: Int, @Body item: MLangBlogPost): Single<Int>
 
-    @POST("LANGBLOGPOSTS")
+    @POST("langblogposts")
     fun create(@Body item: MLangBlogPost): Single<Int>
 
-    @DELETE("LANGBLOGPOSTS/{id}")
+    @DELETE("langblogposts/{id}")
     fun delete(@Path("id") id: Int): Single<Int>
 }

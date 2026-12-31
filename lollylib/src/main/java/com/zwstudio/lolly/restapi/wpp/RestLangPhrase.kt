@@ -14,27 +14,27 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface RestLangPhrase {
-    @GET("LANGPHRASES?order=PHRASE")
+    @GET("langphrases?order=phrase")
     fun getDataByLang(@Query("filter") filter: String): Single<MLangPhrases>
 
-    @GET("LANGPHRASES")
+    @GET("langphrases")
     fun getDataByLangPhrase(@Query("filter") vararg filters: String): Single<MLangPhrases>
 
-    @GET("LANGPHRASES")
+    @GET("langphrases")
     fun getDataById(@Query("filter") filter: String): Single<MLangPhrases>
 
     @FormUrlEncoded
-    @PUT("LANGPHRASES/{id}")
-    fun updateTranslation(@Path("id") id: Int, @Field("TRANSLATION") translation: String?): Single<Int>
+    @PUT("langphrases/{id}")
+    fun updateTranslation(@Path("id") id: Int, @Field("translation") translation: String?): Single<Int>
 
-    @PUT("LANGPHRASES/{id}")
+    @PUT("langphrases/{id}")
     fun update(@Path("id") id: Int, @Body item: MLangPhrase): Single<Int>
 
-    @POST("LANGPHRASES")
+    @POST("langphrases")
     fun create(@Body item: MLangPhrase): Single<Int>
 
     @FormUrlEncoded
-    @POST("LANGPHRASES_DELETE")
+    @POST("langphrases_delete")
     fun delete(@Field("P_ID") id: Int, @Field("P_LANGID") langid: Int,
                @Field("P_PHRASE") phrase: String,
                @Field("P_TRANSLATION") translation: String?): Single<List<List<MSPResult>>>

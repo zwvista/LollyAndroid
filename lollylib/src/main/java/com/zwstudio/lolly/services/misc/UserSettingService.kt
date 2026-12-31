@@ -13,8 +13,8 @@ class UserSettingService {
     private val api = retrofitJson.create(RestUserSetting::class.java)
 
     fun getData(): Single<List<MUserSetting>> =
-        api.getDataByUser("USERID,eq,${GlobalUserViewModel.userid}")
-            .map { it.lst }
+        api.getDataByUser("userid,eq,${GlobalUserViewModel.userid}")
+            .map { it.records }
 
     fun update(info: MUserSettingInfo, v: Int): Completable =
         update(info, v.toString())

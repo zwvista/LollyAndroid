@@ -6,7 +6,7 @@ import retrofit2.http.GET
 import retrofit2.http.Query
 
 interface RestTextbook {
-    @GET("TEXTBOOKS")
+    @GET("textbooks")
     fun getDataByLang(@Query("filter") filter: String): Single<MTextbooks>
 
 }

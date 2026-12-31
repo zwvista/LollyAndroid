@@ -13,8 +13,8 @@ class UnitBlogPostService {
     private val api = retrofitJson.create(RestUnitBlogPost::class.java)
 
     fun getDataByTextbook(textbookid: Int, unit: Int): Single<Optional<MUnitBlogPost>> =
-        api.getDataByTextbook("TEXTBOOKID,eq,${textbookid}", "UNIT,eq,${unit}").map {
-            Optional.ofNullable(it.lst.firstOrNull())
+        api.getDataByTextbook("textbookid,eq,${textbookid}", "unit,eq,${unit}").map {
+            Optional.ofNullable(it.records.firstOrNull())
         }
 
     private fun create(item: MUnitBlogPost): Single<Int> =

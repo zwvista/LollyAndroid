@@ -1,8 +1,8 @@
 package com.zwstudio.lolly.services.blogs
 
+import com.zwstudio.lolly.common.logCreate
 import com.zwstudio.lolly.common.logDelete
 import com.zwstudio.lolly.common.logUpdate
-import com.zwstudio.lolly.common.logCreate
 import com.zwstudio.lolly.common.retrofitJson
 import com.zwstudio.lolly.models.blogs.MLangBlogGroup
 import com.zwstudio.lolly.restapi.blogs.RestLangBlogGroup
@@ -13,13 +13,13 @@ class LangBlogGroupService {
     private val api = retrofitJson.create(RestLangBlogGroup::class.java)
 
     fun getDataByLang(langid: Int): Single<List<MLangBlogGroup>> =
-        api.getDataByLang("LANGID,eq,$langid", "NAME").map {
-            it.lst
+        api.getDataByLang("langid,eq,$langid", "name").map {
+            it.records
         }
 
     fun getDataByLangPost(langid: Int, postid: Int): Single<List<MLangBlogGroup>> =
-        api.getDataByLangPost("LANGID,eq,$langid", "POSTID,eq,$postid").map {
-            it.lst.map { item ->
+        api.getDataByLangPost("langid,eq,$langid", "postid,eq,$postid").map {
+            it.records.map { item ->
                 MLangBlogGroup(
                     id = item.groupid,
                     langid = langid,

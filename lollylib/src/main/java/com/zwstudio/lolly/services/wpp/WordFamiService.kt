@@ -1,8 +1,8 @@
 package com.zwstudio.lolly.services.wpp
 
+import com.zwstudio.lolly.common.logCreate
 import com.zwstudio.lolly.common.logDelete
 import com.zwstudio.lolly.common.logUpdate
-import com.zwstudio.lolly.common.logCreate
 import com.zwstudio.lolly.common.retrofitJson
 import com.zwstudio.lolly.models.wpp.MWordFami
 import com.zwstudio.lolly.restapi.wpp.RestWordFami
@@ -14,8 +14,8 @@ class WordFamiService {
     private val api = retrofitJson.create(RestWordFami::class.java)
 
     private fun getDataByWord(wordid: Int): Single<List<MWordFami>> =
-        api.getDataByUserWord("USERID,eq,${GlobalUserViewModel.userid}", "WORDID,eq,$wordid")
-            .map { it.lst }
+        api.getDataByUserWord("userid,eq,${GlobalUserViewModel.userid}", "wordid,eq,$wordid")
+            .map { it.records }
 
     private fun update(item: MWordFami): Completable =
         api.update(item.id, item).logUpdate(item.id)

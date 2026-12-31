@@ -9,6 +9,6 @@ class UserService {
     private val api = retrofitJson.create(RestUser::class.java)
 
     fun getData(username: String, password: String): Single<List<MUser>> =
-        api.getData("USERNAME,eq,$username", "PASSWORD,eq,$password")
-            .map { it.lst }
+        api.getData("username,eq,$username", "password,eq,$password")
+            .map { it.records }
 }

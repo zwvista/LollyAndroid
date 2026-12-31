@@ -10,9 +10,9 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface RestLangBlogPostContent {
-    @GET("LANGBLOGPOSTS")
+    @GET("langblogposts")
     fun getDataById(@Query("filter") filter: String): Single<MLangBlogPostContents>
 
-    @PUT("LANGBLOGPOSTS/{id}")
+    @PUT("langblogposts/{id}")
     fun update(@Path("id") id: Int, @Body item: MLangBlogPostContent): Single<Int>
 }

@@ -11,12 +11,12 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface RestUnitBlogPost {
-    @GET("UNITBLOGPOSTS")
+    @GET("unitblogposts")
     fun getDataByTextbook(@Query("filter") vararg filters: String): Single<MUnitBlogPosts>
 
-    @PUT("UNITBLOGPOSTS/{id}")
+    @PUT("unitblogposts/{id}")
     fun update(@Path("id") id: Int, @Body item: MUnitBlogPost): Single<Int>
 
-    @POST("UNITBLOGPOSTS")
+    @POST("unitblogposts")
     fun create(@Body item: MUnitBlogPost): Single<Int>
 }

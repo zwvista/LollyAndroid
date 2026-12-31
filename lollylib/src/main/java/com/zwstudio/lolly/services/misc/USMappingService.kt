@@ -10,5 +10,5 @@ class USMappingService {
 
     fun getData(): Single<List<MUSMapping>> =
         api.getData()
-            .map { it.lst }
+            .map { it.records }
 }

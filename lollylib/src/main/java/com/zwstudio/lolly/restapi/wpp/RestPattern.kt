@@ -14,22 +14,22 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface RestPattern {
-    @GET("PATTERNS?order=PATTERN")
+    @GET("patterns?order=pattern")
     fun getDataByLang(@Query("filter") filter: String): Single<MPatterns>
 
-    @GET("PATTERNS")
+    @GET("patterns")
     fun getDataById(@Query("filter") filter: String): Single<MPatterns>
 
     @FormUrlEncoded
-    @PUT("PATTERNS/{id}")
-    fun updateNote(@Path("id") id: Int, @Field("NOTE") note: String): Single<Int>
+    @PUT("patterns/{id}")
+    fun updateNote(@Path("id") id: Int, @Field("note") note: String): Single<Int>
 
-    @PUT("PATTERNS/{id}")
+    @PUT("patterns/{id}")
     fun update(@Path("id") id: Int, @Body item: MPattern): Single<Int>
 
-    @POST("PATTERNS")
+    @POST("patterns")
     fun create(@Body item: MPattern): Single<Int>
 
-    @DELETE("PATTERNS/{id}")
+    @DELETE("patterns/{id}")
     fun delete(@Path("id") id: Int): Single<Int>
 }

@@ -6,6 +6,6 @@ import retrofit2.http.GET
 import retrofit2.http.Query
 
 interface RestVoice {
-    @GET("VVOICES")
+    @GET("vvoices")
     fun getDataByLang(@Query("filter") vararg filters: String): Single<MVoices>
 }

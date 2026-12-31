@@ -1,8 +1,8 @@
 package com.zwstudio.lolly.services.wpp
 
+import com.zwstudio.lolly.common.logCreate
 import com.zwstudio.lolly.common.logDeleteResult
 import com.zwstudio.lolly.common.logUpdate
-import com.zwstudio.lolly.common.logCreate
 import com.zwstudio.lolly.common.retrofitJson
 import com.zwstudio.lolly.common.retrofitSP
 import com.zwstudio.lolly.models.wpp.MLangWord
@@ -15,8 +15,8 @@ class LangWordService {
     private val apiSP = retrofitSP.create(RestLangWord::class.java)
 
     fun getDataByLang(langid: Int): Single<List<MLangWord>> =
-        api.getDataByLang("LANGID,eq,$langid")
-            .map { it.lst }
+        api.getDataByLang("langid,eq,$langid")
+            .map { it.records }
 
     fun updateNote(id: Int, note: String?): Completable =
         api.updateNote(id, note).logUpdate(id)

@@ -5,23 +5,16 @@ import com.google.gson.annotations.SerializedName
 import java.io.Serializable
 
 data class MAutoCorrects(
-    @SerializedName("records")
-    var lst: List<MAutoCorrect> = emptyList()
+    var records: List<MAutoCorrect> = emptyList()
 )
 
 data class MAutoCorrect(
     @Expose(serialize = false, deserialize = true)
-    @SerializedName("ID")
     var id: Int = 0,
-    @SerializedName("LANGID")
     var langid: Int = 0,
-    @SerializedName("SEQNUM")
     var seqnum: Int = 0,
-    @SerializedName("INPUT")
     var input: String = "",
-    @SerializedName("EXTENDED")
     var extended: String = "",
-    @SerializedName("BASIC")
     var basic: String = "",
 ) : Serializable
 

@@ -7,6 +7,6 @@ import retrofit2.http.Query
 
 
 interface RestUser {
-    @GET("USERS")
+    @GET("users")
     fun getData(@Query("filter") vararg filters: String): Single<MUsers>
 }

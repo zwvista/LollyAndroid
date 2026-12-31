@@ -5,6 +5,6 @@ import io.reactivex.rxjava3.core.Single
 import retrofit2.http.GET
 
 interface RestUSMapping {
-    @GET("USMAPPINGS")
+    @GET("usmappings")
     fun getData(): Single<MUSMappings>
 }

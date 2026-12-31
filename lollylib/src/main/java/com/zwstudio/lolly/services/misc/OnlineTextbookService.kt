@@ -9,6 +9,6 @@ class OnlineTextbookService {
     private val api = retrofitJson.create(RestOnlineTextbook::class.java)
 
     fun getDataByLang(langid: Int): Single<List<MOnlineTextbook>> =
-        api.getDataByLang("LANGID,eq,$langid")
-            .map { it.lst }
+        api.getDataByLang("langid,eq,$langid")
+            .map { it.records }
 }

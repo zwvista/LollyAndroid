@@ -10,5 +10,5 @@ class LanguageService {
 
     fun getData(): Single<List<MLanguage>> =
         api.getData()
-            .map { it.lst }
+            .map { it.records }
 }

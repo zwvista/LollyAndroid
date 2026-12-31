@@ -9,18 +9,18 @@ class DictionaryService {
     private val api = retrofitJson.create(RestDictionary::class.java)
 
     fun getDictsByLang(langid: Int): Single<List<MDictionary>> =
-        api.getDictsByLang("LANGIDFROM,eq,$langid")
-            .map { it.lst }
+        api.getDictsByLang("langidfrom,eq,$langid")
+            .map { it.records }
 
     fun getDictsReferenceByLang(langid: Int): Single<List<MDictionary>> =
-        api.getDictsReferenceByLang("LANGIDFROM,eq,$langid")
-            .map { it.lst }
+        api.getDictsReferenceByLang("langidfrom,eq,$langid")
+            .map { it.records }
 
     fun getDictsNoteByLang(langid: Int): Single<List<MDictionary>> =
-        api.getDictsNoteByLang("LANGIDFROM,eq,$langid")
-            .map { it.lst }
+        api.getDictsNoteByLang("langidfrom,eq,$langid")
+            .map { it.records }
 
     fun getDictsTranslationByLang(langid: Int): Single<List<MDictionary>> =
-        api.getDictsTranslationByLang("LANGIDFROM,eq,$langid")
-            .map { it.lst }
+        api.getDictsTranslationByLang("langidfrom,eq,$langid")
+            .map { it.records }
 }

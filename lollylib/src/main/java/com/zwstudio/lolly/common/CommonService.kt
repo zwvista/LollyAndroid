@@ -257,7 +257,7 @@ fun Single<Int>.logCreate(): Single<Int> =
 
 fun Single<Int>.logUpdate(id: Int): Completable =
     flatMapCompletable {
-        logDebug("\uD83D\uDCDD Updated item ID=${id}, result=$it")
+        logDebug("\uD83D\uDCDD Updated item id=${id}, result=$it")
         Completable.complete()
     }
 
@@ -275,7 +275,7 @@ fun Single<List<List<MSPResult>>>.logCreateResult(): Single<Int> =
 
 fun Single<List<List<MSPResult>>>.logUpdateResult(id: Int): Completable =
     flatMapCompletable {
-        logDebug("Updated item ID=${id}, result=$it")
+        logDebug("Updated item id=${id}, result=$it")
         Completable.complete()
     }
 

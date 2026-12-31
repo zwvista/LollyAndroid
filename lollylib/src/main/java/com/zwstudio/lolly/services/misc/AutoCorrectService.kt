@@ -9,6 +9,6 @@ class AutoCorrectService {
     private val api = retrofitJson.create(RestAutoCorrect::class.java)
 
     fun getDataByLang(langid: Int): Single<List<MAutoCorrect>> =
-        api.getDataByLang("LANGID,eq,$langid")
-            .map { it.lst }
+        api.getDataByLang("langid,eq,$langid")
+            .map { it.records }
 }
