@@ -13,27 +13,27 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface RestLangWord {
-    @GET("VLANGWORDS?order=WORD")
+    @GET("vlangwords?order=word")
     suspend fun getDataByLang(@Query("filter") filter: String): MLangWords
 
-    @GET("VLANGWORDS")
+    @GET("vlangwords")
     suspend fun getDataByLangWord(@Query("filter") vararg filters: String): MLangWords
 
-    @GET("VLANGWORDS")
+    @GET("vlangwords")
     suspend fun getDataById(@Query("filter") filter: String): MLangWords
 
     @FormUrlEncoded
-    @PUT("LANGWORDS/{id}")
-    suspend fun updateNote(@Path("id") id: Int, @Field("NOTE") note: String?): Int
+    @PUT("langwords/{id}")
+    suspend fun updateNote(@Path("id") id: Int, @Field("note") note: String?): Int
 
-    @PUT("LANGWORDS/{id}")
+    @PUT("langwords/{id}")
     suspend fun update(@Path("id") id: Int, @Body item: MLangWord): Int
 
-    @POST("LANGWORDS")
+    @POST("langwords")
     suspend fun create(@Body item: MLangWord): Int
 
     @FormUrlEncoded
-    @POST("LANGWORDS_DELETE")
+    @POST("langwords_delete")
     suspend fun delete(@Field("P_ID") id: Int, @Field("P_LANGID") langid: Int,
                @Field("P_WORD") word: String, @Field("P_NOTE") note: String?,
                @Field("P_FAMIID") famiid: Int,

@@ -231,7 +231,7 @@ fun Int.logCreate(): Int =
     also { logDebug("✅ Created new item, result=$this") }
 
 fun Any.logUpdate(id: Int) =
-    logDebug("\uD83D\uDCDD Updated item, ID=$id, result=$this")
+    logDebug("\uD83D\uDCDD Updated item, id=$id, result=$this")
 
 fun Int.logDelete() =
     logDebug("❌ Deleted item, result=$this")
@@ -243,7 +243,7 @@ fun List<List<MSPResult>>.logCreateResult(): Int =
     }
 
 fun List<List<MSPResult>>.logUpdateResult(id: Int) =
-    logDebug("Updated item ID=${id}, result=$id")
+    logDebug("Updated item id=${id}, result=$id")
 
 fun List<List<MSPResult>>.logDeleteResult(): Unit =
     logDebug("Deleted item, result=$this")

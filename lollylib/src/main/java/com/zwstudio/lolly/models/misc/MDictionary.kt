@@ -9,50 +9,33 @@ import java.io.Serializable
 import java.net.URLEncoder
 
 data class MDictionaries(
-    @SerializedName("records")
-    var lst: List<MDictionary> = emptyList()
+    var records: List<MDictionary> = emptyList()
 )
 
 data class MDictionary(
     @Expose(serialize = false, deserialize = true)
-    @SerializedName("ID")
     var id: Int = 0,
-    @SerializedName("DICTID")
     var dictid: Int = 0,
-    @SerializedName("LANGIDFROM")
     var langidfrom: Int = 0,
-    @SerializedName("LANGNAMEFROM")
     var langnamefrom: String = "",
-    @SerializedName("LANGIDTO")
     var langidto: Int = 0,
-    @SerializedName("LANGNAMETO")
     var langnameto: String = "",
-    @SerializedName("SEQNUM")
     var seqnum: Int = 0,
-    @SerializedName("DICTTYPECODE")
     var dicttypecode: Int = 0,
-    @SerializedName("DICTTYPENAME")
     var dicttypename: String = "",
-    @SerializedName("NAME")
+    @SerializedName("name")
     var dictname: String = "",
-    @SerializedName("URL")
     var url: String = "",
-    @SerializedName("CHCONV")
     var chconv: String = "",
-    @SerializedName("AUTOMATION")
     var automation: String = "",
-    @SerializedName("TRANSFORM")
     var transform: String = "",
-    @SerializedName("WAIT")
     var wait: Int = 0,
-    @SerializedName("TEMPLATE")
     var template: String = "",
-    @SerializedName("TEMPLATE2")
     var template2: String = "",
 ) : Serializable {
     fun urlString(word: String, lstAutoCorrects: List<MAutoCorrect>): String {
         val word2 =
-            if (chconv == "BASIC")
+            if (chconv == "basic")
                 autoCorrect(word, lstAutoCorrects, { it.extended }, { it.basic })
             else
                 word

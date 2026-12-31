@@ -5,6 +5,6 @@ import retrofit2.http.GET
 import retrofit2.http.Query
 
 interface RestOnlineTextbook {
-    @GET("VONLINETEXTBOOKS")
+    @GET("vonlinetextbooks")
     suspend fun getDataByLang(@Query("filter") filter: String): MOnlineTextbooks
 }

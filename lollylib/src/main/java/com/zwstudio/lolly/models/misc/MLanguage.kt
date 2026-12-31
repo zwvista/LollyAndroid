@@ -5,14 +5,12 @@ import com.google.gson.annotations.SerializedName
 import java.io.Serializable
 
 data class MLanguages(
-    @SerializedName("records")
-    var lst: List<MLanguage> = emptyList()
+    var records: List<MLanguage> = emptyList()
 )
 
 data class MLanguage(
     @Expose(serialize = false, deserialize = true)
-    @SerializedName("ID")
     var id: Int = 0,
-    @SerializedName("NAME")
+    @SerializedName("name")
     var langname: String = "",
 ) : Serializable

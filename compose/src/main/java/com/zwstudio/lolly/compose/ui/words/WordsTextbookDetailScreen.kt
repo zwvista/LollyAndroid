@@ -57,7 +57,7 @@ fun WordsTextbookDetailScreen(vm: WordsUnitViewModel, item: MUnitWord, navContro
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(text = stringResource(id = R.string.label_id, vmDetail.id))
-            Text(text = "ID:${vmDetail.textbookname}")
+            Text(text = "id:${vmDetail.textbookname}")
             Text(text = stringResource(id = R.string.label_unit))
             Spinner(
                 modifier = Modifier
@@ -78,26 +78,26 @@ fun WordsTextbookDetailScreen(vm: WordsUnitViewModel, item: MUnitWord, navContro
             )
             TextField(
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("SEQNUM") },
+                label = { Text("seqnum") },
                 value = vmDetail.seqnum.collectAsState().value,
                 onValueChange = { vmDetail.seqnum.value = it },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
             )
-            Text(text = "WORDID:${vmDetail.wordid}")
+            Text(text = "wordid:${vmDetail.wordid}")
             TextField(
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("WORD") },
+                label = { Text("word") },
                 value = vmDetail.word.collectAsState().value,
                 onValueChange = { vmDetail.word.value = it }
             )
             TextField(
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("NOTE") },
+                label = { Text("note") },
                 value = vmDetail.note.collectAsState().value,
                 onValueChange = { vmDetail.note.value = it }
             )
-            Text(text = "FAMIID:${vmDetail.famiid}")
-            Text(text = "ACCURACY:${vmDetail.accuracy}")
+            Text(text = "famiid:${vmDetail.famiid}")
+            Text(text = "accuracy:${vmDetail.accuracy}")
         }
     }
 }

@@ -5,7 +5,7 @@ import retrofit2.http.GET
 import retrofit2.http.Query
 
 interface RestAutoCorrect {
-    @GET("AUTOCORRECT")
+    @GET("autocorrect")
     suspend fun getDataByLang(@Query("filter") filter: String): MAutoCorrects
 
 }

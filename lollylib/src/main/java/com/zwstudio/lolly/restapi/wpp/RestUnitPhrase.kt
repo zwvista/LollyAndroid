@@ -11,21 +11,21 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface RestUnitPhrase {
-    @GET("VUNITPHRASES?order=UNITPART&order=SEQNUM")
+    @GET("vunitphrases?order=unitpart&order=seqnum")
     suspend fun getDataByTextbookUnitPart(@Query("filter") vararg filters: String): MUnitPhrases
 
-    @GET("VUNITPHRASES?order=PHRASEID")
+    @GET("vunitphrases?order=phraseid")
     suspend fun getDataByTextbook(@Query("filter") vararg filters: String): MUnitPhrases
 
-    @GET("VUNITPHRASES?order=TEXTBOOKID&order=UNIT&order=PART&order=SEQNUM")
+    @GET("vunitphrases?order=textbookid&order=unit&order=part&order=seqnum")
     suspend fun getDataByLang(@Query("filter") filter: String): MUnitPhrases
 
-    @GET("VUNITPHRASES")
+    @GET("vunitphrases")
     suspend fun getDataByLangPhrase(@Query("filter") vararg filters: String): MUnitPhrases
 
     @FormUrlEncoded
-    @PUT("VUNITPHRASES/{id}")
-    suspend fun updateSeqNum(@Path("id") id: Int, @Field("SEQNUM") seqnum: Int): Int
+    @PUT("vunitphrases/{id}")
+    suspend fun updateSeqNum(@Path("id") id: Int, @Field("seqnum") seqnum: Int): Int
 
     @FormUrlEncoded
     @POST("VUNITPHRASES_UPDATE")

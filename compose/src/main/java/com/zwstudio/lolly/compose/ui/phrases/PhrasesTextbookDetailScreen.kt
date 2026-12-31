@@ -56,8 +56,8 @@ fun PhrasesTextbookDetailScreen(vm: PhrasesUnitViewModel, item: MUnitPhrase, nav
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text(text = "ID:${vmDetail.id}")
-            Text(text = "ID:${vmDetail.textbookname}")
+            Text(text = "id:${vmDetail.id}")
+            Text(text = "id:${vmDetail.textbookname}")
             Text(text = stringResource(id = R.string.label_unit))
             Spinner(
                 modifier = Modifier

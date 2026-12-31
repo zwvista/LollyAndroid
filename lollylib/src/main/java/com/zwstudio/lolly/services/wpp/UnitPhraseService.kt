@@ -1,9 +1,9 @@
 package com.zwstudio.lolly.services.wpp
 
+import com.zwstudio.lolly.common.logCreateResult
 import com.zwstudio.lolly.common.logDeleteResult
 import com.zwstudio.lolly.common.logUpdate
 import com.zwstudio.lolly.common.logUpdateResult
-import com.zwstudio.lolly.common.logCreateResult
 import com.zwstudio.lolly.common.retrofitJson
 import com.zwstudio.lolly.common.retrofitSP
 import com.zwstudio.lolly.models.misc.MTextbook
@@ -17,33 +17,33 @@ class UnitPhraseService {
     private val apiSP = retrofitSP.create(RestUnitPhrase::class.java)
 
     suspend fun getDataByTextbookUnitPart(textbook: MTextbook, unitPartFrom: Int, unitPartTo: Int): List<MUnitPhrase> = withContext(Dispatchers.IO) {
-        api.getDataByTextbookUnitPart("TEXTBOOKID,eq,${textbook.id}",
-                "UNITPART,bt,$unitPartFrom,$unitPartTo")
-            .lst.also {
+        api.getDataByTextbookUnitPart("textbookid,eq,${textbook.id}",
+                "unitpart,bt,$unitPartFrom,$unitPartTo")
+            .records.also {
                 for (o in it)
                     o.textbook = textbook
             }
     }
 
     suspend fun getDataByTextbook(textbook: MTextbook): List<MUnitPhrase> = withContext(Dispatchers.IO) {
-        api.getDataByTextbook("TEXTBOOKID,eq,${textbook.id}")
-            .lst.distinctBy { it.phraseid }.also {
+        api.getDataByTextbook("textbookid,eq,${textbook.id}")
+            .records.distinctBy { it.phraseid }.also {
                 for (o in it)
                     o.textbook = textbook
             }
     }
 
     suspend fun getDataByLang(langid: Int, lstTextbooks: List<MTextbook>): List<MUnitPhrase> = withContext(Dispatchers.IO) {
-        api.getDataByLang("LANGID,eq,$langid")
-            .lst.also {
+        api.getDataByLang("langid,eq,$langid")
+            .records.also {
                 for (o in it)
                     o.textbook = lstTextbooks.first { it.id == o.textbookid }
             }
     }
 
     suspend fun getDataByLangPhrase(langid: Int, phrase: String, lstTextbooks: List<MTextbook>): List<MUnitPhrase> = withContext(Dispatchers.IO) {
-        api.getDataByLangPhrase("LANGID,eq,$langid", "PHRASE,eq,$phrase")
-            .lst.also {
+        api.getDataByLangPhrase("langid,eq,$langid", "phrase,eq,$phrase")
+            .records.also {
                 for (o in it)
                     o.textbook = lstTextbooks.first { it.id == o.textbookid }
             }

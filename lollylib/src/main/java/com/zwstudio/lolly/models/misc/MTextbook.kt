@@ -7,24 +7,18 @@ import com.google.gson.annotations.SerializedName
 import java.io.Serializable
 
 data class MTextbooks(
-    @SerializedName("records")
-    var lst: List<MTextbook> = emptyList()
+    var records: List<MTextbook> = emptyList()
 )
 
 data class MTextbook(
     @Expose(serialize = false, deserialize = true)
-    @SerializedName("ID")
     var id: Int = 0,
-    @SerializedName("LANGID")
     var langid: Int = 0,
-    @SerializedName("NAME")
+    @SerializedName("name")
     var textbookname: String = "",
-    @SerializedName("UNITS")
     var units: String = "",
-    @SerializedName("PARTS")
     var parts: String = "",
-    @SerializedName("ONLINE")
-    var online: Boolean = false,
+    var isonline: Boolean = false,
 ) : Serializable {
     var lstUnits = listOf<MSelectItem>()
     fun unitstr(unit: Int) = lstUnits.first { it.value == unit }.label

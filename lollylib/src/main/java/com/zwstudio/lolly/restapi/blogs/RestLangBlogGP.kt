@@ -8,12 +8,12 @@ import retrofit2.http.PUT
 import retrofit2.http.Path
 
 interface RestLangBlogGP {
-    @POST("LANGBLOGGP")
+    @POST("langbloggp")
     suspend fun create(@Body item: MLangBlogGP): Int
 
-    @PUT("LANGBLOGGP/{id}")
+    @PUT("langbloggp/{id}")
     suspend fun update(@Path("id") id: Int, @Body item: MLangBlogGP): Int
 
-    @DELETE("LANGBLOGGP/{id}")
+    @DELETE("langbloggp/{id}")
     suspend fun delete(@Path("id") id: Int): Int
 }

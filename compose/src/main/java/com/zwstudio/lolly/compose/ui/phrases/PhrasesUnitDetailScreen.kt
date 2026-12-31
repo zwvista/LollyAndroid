@@ -59,7 +59,7 @@ fun PhrasesUnitDetailScreen(vm: PhrasesUnitViewModel, item: MUnitPhrase, navCont
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text(text = "ID:${vmDetail.id}")
+            Text(text = "id:${vmDetail.id}")
             Text(text = stringResource(id = R.string.label_unit))
             Spinner(
                 modifier = Modifier

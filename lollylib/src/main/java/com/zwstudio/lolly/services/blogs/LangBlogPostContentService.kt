@@ -1,7 +1,6 @@
 package com.zwstudio.lolly.services.blogs
 
 import com.zwstudio.lolly.common.logUpdate
-import com.zwstudio.lolly.common.logDebug
 import com.zwstudio.lolly.common.retrofitJson
 import com.zwstudio.lolly.models.blogs.MLangBlogPostContent
 import com.zwstudio.lolly.restapi.blogs.RestLangBlogPostContent
@@ -12,8 +11,8 @@ class LangBlogPostContentService {
     private val api = retrofitJson.create(RestLangBlogPostContent::class.java)
 
     suspend fun getDataById(id: Int): MLangBlogPostContent? = withContext(Dispatchers.IO) {
-        api.getDataById("ID,eq,$id")
-            .lst.firstOrNull()
+        api.getDataById("id,eq,$id")
+            .records.firstOrNull()
     }
 
     suspend fun update(item: MLangBlogPostContent) = withContext(Dispatchers.IO) {

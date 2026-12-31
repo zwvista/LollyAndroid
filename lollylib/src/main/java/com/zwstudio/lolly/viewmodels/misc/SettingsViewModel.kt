@@ -67,46 +67,46 @@ class SettingsViewModel : ViewModel(), KoinComponent {
             else -> {}
         }
     }
-    private var INFO_USLANG = MUserSettingInfo()
+    private var info_uslang = MUserSettingInfo()
     var uslang: Int
-        get() = getUSValue(INFO_USLANG)!!.toInt()
-        set(value) = setUSValue(INFO_USLANG, value.toString())
-    private var INFO_USTEXTBOOK = MUserSettingInfo()
+        get() = getUSValue(info_uslang)!!.toInt()
+        set(value) = setUSValue(info_uslang, value.toString())
+    private var info_ustextbook = MUserSettingInfo()
     var ustextbook: Int
-        get() = getUSValue(INFO_USTEXTBOOK)!!.toInt()
-        set(value) = setUSValue(INFO_USTEXTBOOK, value.toString())
-    private var INFO_USDICTREFERENCE = MUserSettingInfo()
+        get() = getUSValue(info_ustextbook)!!.toInt()
+        set(value) = setUSValue(info_ustextbook, value.toString())
+    private var info_usdictreference = MUserSettingInfo()
     var usdictreference: String
-        get() = getUSValue(INFO_USDICTREFERENCE)!!
-        set(value) = setUSValue(INFO_USDICTREFERENCE, value)
-    private var INFO_USDICTNOTE = MUserSettingInfo()
+        get() = getUSValue(info_usdictreference)!!
+        set(value) = setUSValue(info_usdictreference, value)
+    private var info_usdictnote = MUserSettingInfo()
     var usdictnote: Int
-        get() = (getUSValue(INFO_USDICTNOTE) ?: "0").toInt()
-        set(value) = setUSValue(INFO_USDICTNOTE, value.toString())
-    private var INFO_USDICTTRANSLATION = MUserSettingInfo()
+        get() = (getUSValue(info_usdictnote) ?: "0").toInt()
+        set(value) = setUSValue(info_usdictnote, value.toString())
+    private var info_usdicttranslation = MUserSettingInfo()
     var usdicttranslation: Int
-        get() = (getUSValue(INFO_USDICTTRANSLATION) ?: "0").toInt()
-        set(value) = setUSValue(INFO_USDICTTRANSLATION, value.toString())
+        get() = (getUSValue(info_usdicttranslation) ?: "0").toInt()
+        set(value) = setUSValue(info_usdicttranslation, value.toString())
     private var INFO_USVOICE = MUserSettingInfo()
     var usvoice: Int
         get() = (getUSValue(INFO_USVOICE) ?: "0").toInt()
         set(value) = setUSValue(INFO_USVOICE, value.toString())
-    private var INFO_USUNITFROM = MUserSettingInfo()
+    private var info_usunitfrom = MUserSettingInfo()
     var usunitfrom: Int
-        get() = getUSValue(INFO_USUNITFROM)!!.toInt()
-        set(value) = setUSValue(INFO_USUNITFROM, value.toString())
-    private var INFO_USPARTFROM = MUserSettingInfo()
+        get() = getUSValue(info_usunitfrom)!!.toInt()
+        set(value) = setUSValue(info_usunitfrom, value.toString())
+    private var info_uspartfrom = MUserSettingInfo()
     var uspartfrom: Int
-        get() = getUSValue(INFO_USPARTFROM)!!.toInt()
-        set(value) = setUSValue(INFO_USPARTFROM, value.toString())
-    private var INFO_USUNITTO = MUserSettingInfo()
+        get() = getUSValue(info_uspartfrom)!!.toInt()
+        set(value) = setUSValue(info_uspartfrom, value.toString())
+    private var info_usunitto = MUserSettingInfo()
     var usunitto: Int
-        get() = getUSValue(INFO_USUNITTO)!!.toInt()
-        set(value) = setUSValue(INFO_USUNITTO, value.toString())
-    private var INFO_USPARTTO = MUserSettingInfo()
+        get() = getUSValue(info_usunitto)!!.toInt()
+        set(value) = setUSValue(info_usunitto, value.toString())
+    private var info_uspartto = MUserSettingInfo()
     var uspartto: Int
-        get() = getUSValue(INFO_USPARTTO)!!.toInt()
-        set(value) = setUSValue(INFO_USPARTTO, value.toString())
+        get() = getUSValue(info_uspartto)!!.toInt()
+        set(value) = setUSValue(info_uspartto, value.toString())
     val usunitpartfrom: Int
         get() = usunitfrom * 10 + uspartfrom
     val usunitpartto: Int
@@ -243,10 +243,10 @@ class SettingsViewModel : ViewModel(), KoinComponent {
                 selectedTextbookIndex = -1
                 selectedVoiceIndex = -1
                 toType = UnitPartToType.To
-                INFO_USTEXTBOOK = getUSInfo(MUSMapping.NAME_USTEXTBOOK)
-                INFO_USDICTREFERENCE = getUSInfo(MUSMapping.NAME_USDICTREFERENCE)
-                INFO_USDICTNOTE = getUSInfo(MUSMapping.NAME_USDICTNOTE)
-                INFO_USDICTTRANSLATION = getUSInfo(MUSMapping.NAME_USDICTTRANSLATION)
+                info_ustextbook = getUSInfo(MUSMapping.name_ustextbook)
+                info_usdictreference = getUSInfo(MUSMapping.name_usdictreference)
+                info_usdictnote = getUSInfo(MUSMapping.name_usdictnote)
+                info_usdicttranslation = getUSInfo(MUSMapping.name_usdicttranslation)
                 INFO_USVOICE = getUSInfo(MUSMapping.NAME_USVOICE)
                 val res1 = async { dictionaryService.getDictsReferenceByLang(uslang) }
                 val res2 = async { dictionaryService.getDictsNoteByLang(uslang) }
@@ -254,7 +254,7 @@ class SettingsViewModel : ViewModel(), KoinComponent {
                 val res4 = async { textbookService.getDataByLang(uslang) }
                 val res5 = async { autoCorrectService.getDataByLang(uslang) }
                 val res6 = async { voiceService.getDataByLang(uslang) }
-                val res7 = async { if (dirty) userSettingService.update(INFO_USLANG, uslang) }
+                val res7 = async { if (dirty) userSettingService.update(info_uslang, uslang) }
                 val lst1 = res1.await()
                 val lst2 = res2.await()
                 val lst3 = res3.await()
@@ -270,7 +270,7 @@ class SettingsViewModel : ViewModel(), KoinComponent {
                 lstDictsTranslation = lst3
                 selectedTextbookIndex = lst4.indexOfFirst { it.id == ustextbook }
                 lstTextbookFilters = listOf(MSelectItem(0, "All Textbooks")) + lst4.map { MSelectItem(it.id, it.textbookname) }
-                lstOnlineTextbookFilters = listOf(MSelectItem(0, "All Textbooks")) + lst4.filter { it.online }.map { MSelectItem(it.id, it.textbookname) }
+                lstOnlineTextbookFilters = listOf(MSelectItem(0, "All Textbooks")) + lst4.filter { it.isonline }.map { MSelectItem(it.id, it.textbookname) }
                 lstTextbooks = lst4
                 selectedVoiceIndex = lst6.indexOfFirst { it.id == usvoice }
                 lstVoices = lst6
@@ -296,7 +296,7 @@ class SettingsViewModel : ViewModel(), KoinComponent {
                 val newVal = selectedDictReference.dictid.toString()
                 val dirty = usdictreference != newVal
                 usdictreference = newVal
-                if (dirty) userSettingService.update(INFO_USDICTREFERENCE, usdictreference)
+                if (dirty) userSettingService.update(info_usdictreference, usdictreference)
             }
         }
 
@@ -305,7 +305,7 @@ class SettingsViewModel : ViewModel(), KoinComponent {
                 val newVal = selectedDictNote.dictid
                 val dirty = usdictnote != newVal
                 usdictnote = newVal
-                if (dirty) userSettingService.update(INFO_USDICTNOTE, usdictnote)
+                if (dirty) userSettingService.update(info_usdictnote, usdictnote)
             }
         }
 
@@ -314,7 +314,7 @@ class SettingsViewModel : ViewModel(), KoinComponent {
                 val newVal = selectedDictTranslation.dictid
                 val dirty = usdicttranslation != newVal
                 usdicttranslation = newVal
-                if (dirty) userSettingService.update(INFO_USDICTTRANSLATION, usdicttranslation)
+                if (dirty) userSettingService.update(info_usdicttranslation, usdicttranslation)
             }
         }
 
@@ -327,10 +327,10 @@ class SettingsViewModel : ViewModel(), KoinComponent {
                 selectedPartFromIndex = -1
                 selectedUnitToIndex = -1
                 selectedPartToIndex = -1
-                INFO_USUNITFROM = getUSInfo(MUSMapping.NAME_USUNITFROM)
-                INFO_USPARTFROM = getUSInfo(MUSMapping.NAME_USPARTFROM)
-                INFO_USUNITTO = getUSInfo(MUSMapping.NAME_USUNITTO)
-                INFO_USPARTTO = getUSInfo(MUSMapping.NAME_USPARTTO)
+                info_usunitfrom = getUSInfo(MUSMapping.name_usunitfrom)
+                info_uspartfrom = getUSInfo(MUSMapping.name_uspartfrom)
+                info_usunitto = getUSInfo(MUSMapping.name_usunitto)
+                info_uspartto = getUSInfo(MUSMapping.name_uspartto)
                 lstUnits = selectedTextbook.lstUnits
                 lstParts = selectedTextbook.lstParts
                 selectedUnitFromIndex = lstUnits.indexOfFirst { it.value == usunitfrom }
@@ -338,7 +338,7 @@ class SettingsViewModel : ViewModel(), KoinComponent {
                 selectedUnitToIndex = lstUnits.indexOfFirst { it.value == usunitto }
                 selectedPartToIndex = lstParts.indexOfFirst { it.value == uspartto }
                 toType = if (isSingleUnit) UnitPartToType.Unit else if (isSingleUnitPart) UnitPartToType.Part else UnitPartToType.To
-                if (dirty) userSettingService.update(INFO_USTEXTBOOK, ustextbook)
+                if (dirty) userSettingService.update(info_ustextbook, ustextbook)
             }
         }
 
@@ -400,7 +400,7 @@ class SettingsViewModel : ViewModel(), KoinComponent {
         val lst1 = res1.await()
         lstUSMappings = res2.await()
         lstUserSettings = res3.await()
-        INFO_USLANG = getUSInfo(MUSMapping.NAME_USLANG)
+        info_uslang = getUSInfo(MUSMapping.name_uslang)
         selectedLangIndex = lst1.indexOfFirst { it.id == uslang }
         lstLanguages = lst1
     }
@@ -486,28 +486,28 @@ class SettingsViewModel : ViewModel(), KoinComponent {
     private suspend fun doUpdateUnitFrom(v: Int) {
         val dirty = usunitfrom != v
         usunitfrom = v
-        if (dirty) userSettingService.update(INFO_USUNITFROM, usunitfrom)
+        if (dirty) userSettingService.update(info_usunitfrom, usunitfrom)
         selectedUnitFromIndex = lstUnits.indexOfFirst { it.value == usunitfrom }
     }
 
     private suspend fun doUpdatePartFrom(v: Int) {
         val dirty = uspartfrom != v
         uspartfrom = v
-        if (dirty) userSettingService.update(INFO_USPARTFROM, uspartfrom)
+        if (dirty) userSettingService.update(info_uspartfrom, uspartfrom)
         selectedPartFromIndex = lstParts.indexOfFirst { it.value == uspartfrom }
     }
 
     private suspend fun doUpdateUnitTo(v: Int) {
         val dirty = usunitto != v
         usunitto = v
-        if (dirty) userSettingService.update(INFO_USUNITTO, usunitto)
+        if (dirty) userSettingService.update(info_usunitto, usunitto)
         selectedUnitToIndex = lstUnits.indexOfFirst { it.value == usunitto }
     }
 
     private suspend fun doUpdatePartTo(v: Int) {
         val dirty = uspartto != v
         uspartto = v
-        if (dirty) userSettingService.update(INFO_USPARTTO, uspartto)
+        if (dirty) userSettingService.update(info_uspartto, uspartto)
         selectedPartToIndex = lstParts.indexOfFirst { it.value == uspartto }
     }
 

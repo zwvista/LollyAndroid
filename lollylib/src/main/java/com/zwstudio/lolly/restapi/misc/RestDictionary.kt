@@ -5,12 +5,12 @@ import retrofit2.http.GET
 import retrofit2.http.Query
 
 interface RestDictionary {
-    @GET("VDICTIONARIES?order=SEQNUM&order=DICTNAME")
+    @GET("vdictionaries?order=seqnum&order=dictname")
     suspend fun getDictsByLang(@Query("filter") filter: String): MDictionaries
-    @GET("VDICTSREFERENCE?order=SEQNUM&order=DICTNAME")
+    @GET("vdictsreference?order=seqnum&order=dictname")
     suspend fun getDictsReferenceByLang(@Query("filter") filter: String): MDictionaries
-    @GET("VDICTSNOTE")
+    @GET("vdictsnote")
     suspend fun getDictsNoteByLang(@Query("filter") filter: String): MDictionaries
-    @GET("VDICTSTRANSLATION")
+    @GET("vdictstranslation")
     suspend fun getDictsTranslationByLang(@Query("filter") filter: String): MDictionaries
 }

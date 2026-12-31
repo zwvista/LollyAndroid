@@ -13,7 +13,7 @@ class UserSettingService {
     private val api = retrofitJson.create(RestUserSetting::class.java)
 
     suspend fun getData(): List<MUserSetting> = withContext(Dispatchers.IO) {
-        api.getDataByUser("USERID,eq,${GlobalUserViewModel.userid}").lst
+        api.getDataByUser("userid,eq,${GlobalUserViewModel.userid}").records
     }
 
     suspend fun update(info: MUserSettingInfo, v: Int) = withContext(Dispatchers.IO) {

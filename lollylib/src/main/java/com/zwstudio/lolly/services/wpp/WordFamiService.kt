@@ -14,7 +14,7 @@ class WordFamiService {
     private val api = retrofitJson.create(RestWordFami::class.java)
 
     private suspend fun getDataByWord(wordid: Int): List<MWordFami> = withContext(Dispatchers.IO) {
-        api.getDataByUserWord("USERID,eq,${GlobalUserViewModel.userid}", "WORDID,eq,$wordid").lst
+        api.getDataByUserWord("userid,eq,${GlobalUserViewModel.userid}", "wordid,eq,$wordid").records
     }
 
     private suspend fun update(item: MWordFami) = withContext(Dispatchers.IO) {

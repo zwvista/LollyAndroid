@@ -99,7 +99,7 @@ fun WordsUnitDetailScreen(vm: WordsUnitViewModel, item: MUnitWord, navController
                 onValueChange = { vmDetail.note.value = it }
             )
             Text(text = stringResource(id = R.string.label_famiid, vmDetail.famiid))
-            Text(text = "ACCURACY:${vmDetail.accuracy}")
+            Text(text = "accuracy:${vmDetail.accuracy}")
         }
     }
 }

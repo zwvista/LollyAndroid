@@ -8,5 +8,5 @@ class UserService {
     private val api = retrofitJson.create(RestUser::class.java)
 
     suspend fun getData(username: String, password: String): List<MUser> =
-        api.getData("USERNAME,eq,$username", "PASSWORD,eq,$password").lst
+        api.getData("username,eq,$username", "password,eq,$password").records
 }

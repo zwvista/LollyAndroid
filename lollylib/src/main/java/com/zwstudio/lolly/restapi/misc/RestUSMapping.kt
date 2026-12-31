@@ -4,6 +4,6 @@ import com.zwstudio.lolly.models.misc.MUSMappings
 import retrofit2.http.GET
 
 interface RestUSMapping {
-    @GET("USMAPPINGS")
+    @GET("usmappings")
     suspend fun getData(): MUSMappings
 }

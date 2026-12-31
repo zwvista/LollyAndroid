@@ -52,18 +52,18 @@ fun WordsLangDetailScreen(vm: WordsLangViewModel, item: MLangWord, navController
             Text(text = stringResource(id = R.string.label_id, vmDetail.id))
             TextField(
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("WORD") },
+                label = { Text("word") },
                 value = vmDetail.word.collectAsState().value,
                 onValueChange = { vmDetail.word.value = it }
             )
             TextField(
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("NOTE") },
+                label = { Text("note") },
                 value = vmDetail.note.collectAsState().value,
                 onValueChange = { vmDetail.note.value = it }
             )
-            Text(text = "FAMIID:${vmDetail.famiid}")
-            Text(text = "ACCURACY:${vmDetail.accuracy}")
+            Text(text = "famiid:${vmDetail.famiid}")
+            Text(text = "accuracy:${vmDetail.accuracy}")
         }
     }
 }

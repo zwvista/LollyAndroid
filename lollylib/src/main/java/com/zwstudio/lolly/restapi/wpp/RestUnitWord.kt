@@ -11,24 +11,24 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface RestUnitWord {
-    @GET("VUNITWORDS?order=UNITPART&order=SEQNUM")
+    @GET("vunitwords?order=unitpart&order=seqnum")
     suspend fun getDataByTextbookUnitPart(@Query("filter") vararg filters: String): MUnitWords
 
-    @GET("VUNITWORDS?order=WORDID")
+    @GET("vunitwords?order=wordid")
     suspend fun getDataByTextbook(@Query("filter") filter: String): MUnitWords
 
-    @GET("VUNITWORDS?order=TEXTBOOKID&order=UNIT&order=PART&order=SEQNUM")
+    @GET("vunitwords?order=textbookid&order=unit&order=part&order=seqnum")
     suspend fun getDataByLang(@Query("filter") filter: String): MUnitWords
 
-    @GET("VUNITWORDS")
+    @GET("vunitwords")
     suspend fun getDataByLangWord(@Query("filter") vararg filters: String): MUnitWords
 
     @FormUrlEncoded
-    @PUT("UNITWORDS/{id}")
-    suspend fun updateSeqNum(@Path("id") id: Int, @Field("SEQNUM") seqnum: Int): Int
+    @PUT("unitwords/{id}")
+    suspend fun updateSeqNum(@Path("id") id: Int, @Field("seqnum") seqnum: Int): Int
 
     @FormUrlEncoded
-    @POST("UNITWORDS_UPDATE")
+    @POST("unitwords_update")
     suspend fun update(@Field("P_ID") id: Int, @Field("P_LANGID") langid: Int,
                @Field("P_TEXTBOOKID") textbookid: Int,
                @Field("P_UNIT") unit: Int, @Field("P_PART") part: Int,
@@ -38,7 +38,7 @@ interface RestUnitWord {
                @Field("P_CORRECT") correct: Int, @Field("P_TOTAL") total: Int): List<List<MSPResult>>
 
     @FormUrlEncoded
-    @POST("UNITWORDS_CREATE")
+    @POST("unitwords_create")
     suspend fun create(@Field("P_ID") id: Int, @Field("P_LANGID") langid: Int,
                @Field("P_TEXTBOOKID") textbookid: Int,
                @Field("P_UNIT") unit: Int, @Field("P_PART") part: Int,
@@ -48,7 +48,7 @@ interface RestUnitWord {
                @Field("P_CORRECT") correct: Int, @Field("P_TOTAL") total: Int): List<List<MSPResult>>
 
     @FormUrlEncoded
-    @POST("UNITWORDS_DELETE")
+    @POST("unitwords_delete")
     suspend fun delete(@Field("P_ID") id: Int, @Field("P_LANGID") langid: Int,
                @Field("P_TEXTBOOKID") textbookid: Int,
                @Field("P_UNIT") unit: Int, @Field("P_PART") part: Int,

@@ -1,7 +1,7 @@
 package com.zwstudio.lolly.services.blogs
 
-import com.zwstudio.lolly.common.logUpdate
 import com.zwstudio.lolly.common.logCreate
+import com.zwstudio.lolly.common.logUpdate
 import com.zwstudio.lolly.common.retrofitJson
 import com.zwstudio.lolly.models.blogs.MUnitBlogPost
 import com.zwstudio.lolly.restapi.blogs.RestUnitBlogPost
@@ -12,8 +12,8 @@ class UnitBlogPostService {
     private val api = retrofitJson.create(RestUnitBlogPost::class.java)
 
     suspend fun getDataByTextbook(textbookid: Int, unit: Int): MUnitBlogPost? = withContext(Dispatchers.IO) {
-        api.getDataByTextbook("TEXTBOOKID,eq,$textbookid", "UNIT,eq,$unit")
-            .lst.firstOrNull()
+        api.getDataByTextbook("textbookid,eq,$textbookid", "unit,eq,$unit")
+            .records.firstOrNull()
     }
 
     private suspend fun create(item: MUnitBlogPost) = withContext(Dispatchers.IO) {

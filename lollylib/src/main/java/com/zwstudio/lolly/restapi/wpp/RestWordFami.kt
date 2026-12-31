@@ -12,18 +12,18 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface RestWordFami {
-    @GET("WORDSFAMI")
+    @GET("wordsfami")
     suspend fun getDataByUserWord(@Query("filter") vararg filters: String): MWordsFami
 
     @FormUrlEncoded
-    @PUT("WORDSFAMI/{id}")
+    @PUT("wordsfami/{id}")
     suspend fun update(@Path("id") id: Int, @Body item: MWordFami): Int
 
     @FormUrlEncoded
-    @POST("WORDSFAMI")
+    @POST("wordsfami")
     suspend fun create(@Body item: MWordFami): Int
 
-    @DELETE("UNITWORDS/{id}")
+    @DELETE("unitwords/{id}")
     suspend fun delete(@Path("id") id: Int): Int
 
 }

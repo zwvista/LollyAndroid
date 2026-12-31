@@ -13,7 +13,7 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface RestPatternWebPage {
-    @GET("VPATTERNSWEBPAGES?order=SEQNUM")
+    @GET("VPATTERNSWEBPAGES?order=seqnum")
     suspend fun getDataByPattern(@Query("filter") filter: String): MPatternWebPages
 
     @GET("VPATTERNSWEBPAGES")
@@ -21,7 +21,7 @@ interface RestPatternWebPage {
 
     @FormUrlEncoded
     @PUT("PATTERNSWEBPAGES/{id}")
-    suspend fun updateSeqNum(@Path("id") id: Int, @Field("SEQNUM") seqnum: Int): Int
+    suspend fun updateSeqNum(@Path("id") id: Int, @Field("seqnum") seqnum: Int): Int
 
     @PUT("PATTERNSWEBPAGES/{id}")
     suspend fun update(@Path("id") id: Int, @Body item: MPatternWebPage): Int

@@ -1,8 +1,8 @@
 package com.zwstudio.lolly.services.wpp
 
+import com.zwstudio.lolly.common.logCreate
 import com.zwstudio.lolly.common.logDelete
 import com.zwstudio.lolly.common.logUpdate
-import com.zwstudio.lolly.common.logCreate
 import com.zwstudio.lolly.common.retrofitJson
 import com.zwstudio.lolly.models.wpp.MPattern
 import com.zwstudio.lolly.restapi.wpp.RestPattern
@@ -13,11 +13,11 @@ class PatternService {
     private val api = retrofitJson.create(RestPattern::class.java)
 
     suspend fun getDataByLang(langid: Int): List<MPattern> = withContext(Dispatchers.IO) {
-        api.getDataByLang("LANGID,eq,$langid").lst
+        api.getDataByLang("langid,eq,$langid").records
     }
 
     suspend fun getDataById(id: Int): List<MPattern> = withContext(Dispatchers.IO) {
-        api.getDataById("ID,eq,$id").lst
+        api.getDataById("id,eq,$id").records
     }
 
     suspend fun updateNote(id: Int, note: String) = withContext(Dispatchers.IO) {
