@@ -6,6 +6,6 @@ import java.io.Serializable
 class MSelectItem(val value: Int, val label: String) : Serializable
 
 data class MSPResult(
-    var newid: String? = null,
+    var new_id: String? = null,
     var result: String = "",
 ) : Serializable

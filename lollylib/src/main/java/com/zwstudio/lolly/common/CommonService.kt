@@ -70,7 +70,6 @@ import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
 import org.koin.core.logger.Level
 import org.koin.core.module.dsl.singleOf
-import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import retrofit2.Retrofit
@@ -270,7 +269,7 @@ fun Single<Int>.logDelete(): Completable =
 fun Single<List<List<MSPResult>>>.logCreateResult(): Single<Int> =
     map {
         logDebug("Created new item, result=$it")
-        it[0][0].newid!!.toInt()
+        it[0][0].new_id!!.toInt()
     }
 
 fun Single<List<List<MSPResult>>>.logUpdateResult(id: Int): Completable =
