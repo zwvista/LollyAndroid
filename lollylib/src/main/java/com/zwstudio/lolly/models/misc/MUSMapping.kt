@@ -1,7 +1,6 @@
 package com.zwstudio.lolly.models.misc
 
 import com.google.gson.annotations.Expose
-import com.google.gson.annotations.SerializedName
 import java.io.Serializable
 
 data class MUSMappings(
@@ -25,7 +24,7 @@ data class MUSMapping(
         const val name_usdictreference = "usdictreference"
         const val name_usdictnote = "usdictnote"
         const val name_usdicttranslation = "usdicttranslation"
-        const val NAME_USVOICE = "usandroidvoice"
+        const val name_usvoice = "usandroidvoice"
 
         const val name_usunitfrom = "usunitfrom"
         const val name_uspartfrom = "uspartfrom"
