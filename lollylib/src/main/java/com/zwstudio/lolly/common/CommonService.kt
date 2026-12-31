@@ -239,7 +239,7 @@ fun Int.logDelete() =
 fun List<List<MSPResult>>.logCreateResult(): Int =
     let {
         logDebug("Created new item, result=$it")
-        it[0][0].newid!!.toInt()
+        it[0][0].new_id!!.toInt()
     }
 
 fun List<List<MSPResult>>.logUpdateResult(id: Int) =
