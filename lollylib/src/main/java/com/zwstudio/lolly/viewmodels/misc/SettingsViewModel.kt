@@ -87,10 +87,10 @@ class SettingsViewModel : ViewModel(), KoinComponent {
     var usdicttranslation: Int
         get() = (getUSValue(info_usdicttranslation) ?: "0").toInt()
         set(value) = setUSValue(info_usdicttranslation, value.toString())
-    private var INFO_USVOICE = MUserSettingInfo()
+    private var info_usvoice = MUserSettingInfo()
     var usvoice: Int
-        get() = (getUSValue(INFO_USVOICE) ?: "0").toInt()
-        set(value) = setUSValue(INFO_USVOICE, value.toString())
+        get() = (getUSValue(info_usvoice) ?: "0").toInt()
+        set(value) = setUSValue(info_usvoice, value.toString())
     private var info_usunitfrom = MUserSettingInfo()
     var usunitfrom: Int
         get() = getUSValue(info_usunitfrom)!!.toInt()
@@ -247,7 +247,7 @@ class SettingsViewModel : ViewModel(), KoinComponent {
                 info_usdictreference = getUSInfo(MUSMapping.name_usdictreference)
                 info_usdictnote = getUSInfo(MUSMapping.name_usdictnote)
                 info_usdicttranslation = getUSInfo(MUSMapping.name_usdicttranslation)
-                INFO_USVOICE = getUSInfo(MUSMapping.NAME_USVOICE)
+                info_usvoice = getUSInfo(MUSMapping.name_usvoice)
                 val res1 = async { dictionaryService.getDictsReferenceByLang(uslang) }
                 val res2 = async { dictionaryService.getDictsNoteByLang(uslang) }
                 val res3 = async { dictionaryService.getDictsTranslationByLang(uslang) }
@@ -287,7 +287,7 @@ class SettingsViewModel : ViewModel(), KoinComponent {
                 }
                 if (tts.isLanguageAvailable(locale) < TextToSpeech.LANG_AVAILABLE) return@launch
                 tts.language = locale
-                if (dirty) userSettingService.update(INFO_USVOICE, usvoice)
+                if (dirty) userSettingService.update(info_usvoice, usvoice)
             }
         }
 

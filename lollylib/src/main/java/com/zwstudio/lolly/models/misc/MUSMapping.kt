@@ -25,7 +25,7 @@ data class MUSMapping(
         const val name_usdictreference = "usdictreference"
         const val name_usdictnote = "usdictnote"
         const val name_usdicttranslation = "usdicttranslation"
-        const val NAME_USVOICE = "usandroidvoice"
+        const val name_usvoice = "usandroidvoice"
 
         const val name_usunitfrom = "usunitfrom"
         const val name_uspartfrom = "uspartfrom"
